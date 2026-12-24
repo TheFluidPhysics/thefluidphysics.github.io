@@ -21,6 +21,13 @@ a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}
 a.card h2{font:500 28px/1.1 Spectral,Georgia,serif;margin:0 0 8px}
 a.card span{color:var(--acc);font-weight:600}
 a.card p{margin:0 0 14px}
+.why{margin-top:48px}
+.why h2{font:500 32px/1.1 Spectral,Georgia,serif;margin:0 0 8px}
+.why>p{margin:0 0 20px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.pts li{border-top:2px solid var(--acc);padding-top:10px}
+.pts b{display:block;margin-bottom:4px}
+.pts span{color:var(--mut);font-size:16px}
 footer{margin-top:40px;font-size:14px;color:var(--mut)}
 </style>
 </head>
@@ -41,6 +48,19 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
     <span>Open →</span>
   </a>
 </div>
+<section class="why">
+  <h2>What makes this lab different</h2>
+  <p>Most fluid simulators on the web are either low-speed lattice Boltzmann demos or formula-based shock calculators. Flow Visualisation Lab puts both speed regimes, real CFD numerics and real airfoils in one free tool.</p>
+  <ul class="pts">
+    <li><b>Real compressible CFD in the browser</b><span>The high-speed lab runs an actual shock-capturing finite-volume solver, so shocks, expansion fans and transonic shock pockets form on their own instead of being drawn from textbook formulas.</span></li>
+    <li><b>You choose the numerics</b><span>Switch between Rusanov, HLL, HLLC and Roe fluxes, MUSCL limiters and Runge–Kutta schemes, and see straight away how each choice smears or sharpens a shock. Commercial CFD packages usually hide these choices.</span></li>
+    <li><b>2,000+ real airfoils</b><span>Every section in the UIUC database, the same source airfoiltools.com uses, plus NACA 4- and 5-digit generators and your own pasted coordinates.</span></li>
+    <li><b>Theory checked alongside</b><span>Results sit next to θ–β–M shock relations, Ackeret supersonic theory, Prandtl–Glauert and Strouhal number, with a boundary-layer probe for viscous runs, so you can test simulation against theory.</span></li>
+    <li><b>Low speed to Mach 4 in one place</b><span>Vortex shedding and stall in the low-speed tunnel, then transonic and supersonic flow in the high-speed lab.</span></li>
+    <li><b>Nothing to install</b><span>Runs on any laptop or phone browser, with no licence, account or download.</span></li>
+  </ul>
+  <p style="margin-top:24px">It is built for students learning aerodynamics and CFD, to see what the equations actually do before setting up a full case in Fluent, OpenFOAM or SU2.</p>
+</section>
 <footer>© 2026 Sarthak Inamdar. All rights reserved. The text, design and code of this site belong to the author and may not be copied or reused without permission.<br>Airfoil coordinates: UIUC Airfoil Coordinates Database, credited to its original authors. These are teaching tools: results are approximate.</footer>
 </main>
 </body>
