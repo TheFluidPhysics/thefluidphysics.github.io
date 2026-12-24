@@ -20,3 +20,7 @@ then open http://localhost:8000.
 ## Credits
 
 Airfoil coordinates: UIUC Airfoil Coordinates Database (Michael Selig, University of Illinois), resampled to 48 points per surface.
+
+## Copyright
+
+© 2026 Sarthak Inamdar. All rights reserved. The code and content in this repository may not be copied, modified or redistributed without the author's permission. Airfoil coordinate data comes from the UIUC Airfoil Coordinates Database and remains credited to its original authors.
