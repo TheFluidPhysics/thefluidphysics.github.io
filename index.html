@@ -15,22 +15,14 @@ h1{font:500 clamp(36px,6vw,56px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
 h1 small{display:block;font-size:.55em;margin-top:6px}
 .by{color:var(--ink);font-weight:600;margin:0 0 18px}
 p{color:var(--mut);margin:0 0 32px;text-align:justify;hyphens:auto;text-wrap:pretty}
-.pts span{display:block;text-align:justify;hyphens:auto}
 footer{text-align:justify}
-@media(max-width:600px){p,.pts span,footer{text-align:left}}
+@media(max-width:600px){p,footer{text-align:left}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 a.card{display:block;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:inherit;text-decoration:none}
 a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}
 a.card h2{font:500 28px/1.1 Spectral,Georgia,serif;margin:0 0 8px}
 a.card span{color:var(--acc);font-weight:600}
 a.card p{margin:0 0 14px}
-.why{margin-top:48px}
-.why h2{font:500 32px/1.1 Spectral,Georgia,serif;margin:0 0 8px}
-.why>p{margin:0 0 20px}
-.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 36px;margin:0;padding:0;list-style:none}
-.pts li{border-top:2px solid var(--acc);padding-top:10px}
-.pts b{display:block;margin-bottom:4px}
-.pts span{color:var(--mut);font-size:16px}
 footer{margin-top:40px;font-size:14px;color:var(--mut)}
 </style>
 </head>
@@ -51,19 +43,285 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
     <span>Open →</span>
   </a>
 </div>
-<section class="why">
+<section class="why" id="why">
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 28px}
+.stats div{background:var(--bg);padding:16px 18px}
+.stats b{display:block;font:500 clamp(28px,4vw,40px)/1 Spectral,Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--mut)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:grid;gap:8px}
+.tabs button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:inherit;cursor:pointer;position:relative;overflow:hidden;transition:border-color .2s,background .2s,transform .2s}
+.tabs button:hover{border-color:var(--acc);transform:translateX(3px)}
+.tabs button[aria-selected=true]{background:var(--pan);border-color:var(--acc)}
+.tabs i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pan);color:var(--acc);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true] i{background:var(--acc);color:var(--bg)}
+.tabs b{display:block;font-weight:600}
+.tabs small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.tabs .prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+.tabs button[aria-selected=true] .prog.run{animation:fill 7s linear forwards}
+@keyframes fill{to{width:100%}}
+.stage{border:1px solid var(--line);border-radius:14px;background:var(--pan);padding:18px;min-height:440px}
+.stage [role=tabpanel]{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.stage h3{font:500 26px/1.15 Spectral,Georgia,serif;margin:0 0 6px}
+.stage p{margin:10px 0 12px;color:var(--mut);text-align:left}
+.viz{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;display:block}
+.viz svg,.viz canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.ctl button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.ctl label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px;flex:1 1 220px}
+.ctl input[type=range]{flex:1;accent-color:var(--acc);height:28px}
+.out{font:500 20px/1.2 Spectral,Georgia,serif;color:var(--ink);margin-top:8px}
+.try{display:inline-flex;align-items:center;gap:6px;margin-top:4px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none}
+.try:hover{filter:brightness(1.1)}
+.flowln{stroke:var(--mut);stroke-width:1.4;fill:none;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.shock{stroke:#d6283b;stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#foil{fill:var(--acc);transition:d .9s ease}
+.vx{animation:drift 6s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+.spin.ccw{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.url{font:500 clamp(20px,3.4vw,30px)/1.2 Spectral,Georgia,serif;word-break:break-all;color:var(--ink)}
+</style>
   <h2>What makes this lab different</h2>
-  <p>Most fluid simulators on the web are either low-speed lattice Boltzmann demos or formula-based shock calculators. Flow Visualisation Lab puts both speed regimes, real CFD numerics and real airfoils in one free tool.</p>
-  <ul class="pts">
-    <li><b>Real compressible CFD in the browser</b><span>The high-speed lab runs an actual shock-capturing finite-volume solver, so shocks, expansion fans and transonic shock pockets form on their own instead of being drawn from textbook formulas.</span></li>
-    <li><b>You choose the numerics</b><span>Switch between Rusanov, HLL, HLLC and Roe fluxes, MUSCL limiters and Runge–Kutta schemes, and see straight away how each choice smears or sharpens a shock. Commercial CFD packages usually hide these choices.</span></li>
-    <li><b>2,000+ real airfoils</b><span>Every section in the UIUC database, the same source airfoiltools.com uses, plus NACA 4- and 5-digit generators and your own pasted coordinates.</span></li>
-    <li><b>Theory checked alongside</b><span>Results sit next to θ–β–M shock relations, Ackeret supersonic theory, Prandtl–Glauert and Strouhal number, with a boundary-layer probe for viscous runs, so you can test simulation against theory.</span></li>
-    <li><b>Low speed to Mach 4 in one place</b><span>Vortex shedding and stall in the low-speed tunnel, then transonic and supersonic flow in the high-speed lab.</span></li>
-    <li><b>Nothing to install</b><span>Runs on any laptop or phone browser, with no licence, account or download.</span></li>
-  </ul>
-  <p style="margin:24px 0 0">It is built for students learning aerodynamics and CFD, to see what the equations actually do before setting up a full case in Fluent, OpenFOAM or SU2.</p>
+  <p>Most fluid simulators on the web are either low-speed demos or formula-based shock calculators. This lab puts both speed regimes, real CFD numerics, real airfoils and shapes you draw yourself in one free tool. Pick a feature and try it.</p>
+  <div class="stats" id="stats">
+    <div><b data-n="2050" data-f="n">0</b><span>real airfoils built in</span></div>
+    <div><b data-n="4" data-f="m">0</b><span>top speed, Mach (from 0.3)</span></div>
+    <div><b data-n="4" data-f="n">0</b><span>Riemann solvers to compare</span></div>
+    <div><b data-n="0" data-f="z">0</b><span>things to install</span></div>
+  </div>
+  <div class="feat">
+    <div class="tabs" role="tablist" aria-label="Features" id="tabs">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true"><i>1</i><span><b>Real compressible CFD</b><small>Shocks form on their own, not from formulas</small></span><em class="prog"></em></button>
+      <button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1"><i>2</i><span><b>Draw any shape</b><small>Sketch a body and watch the air flow round it</small></span><em class="prog"></em></button>
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><i>3</i><span><b>You choose the numerics</b><small>See how each scheme smears or sharpens a shock</small></span><em class="prog"></em></button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><i>4</i><span><b>2,000+ real airfoils</b><small>The full UIUC database, plus NACA generators</small></span><em class="prog"></em></button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><i>5</i><span><b>Theory checked alongside</b><small>Simulation next to the textbook answer</small></span><em class="prog"></em></button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><i>6</i><span><b>Low speed to Mach 4</b><small>Vortex streets to bow shocks, in one place</small></span><em class="prog"></em></button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><i>7</i><span><b>Nothing to install</b><small>Any browser, laptop or phone</small></span><em class="prog"></em></button>
+    </div>
+    <div class="stage">
+      <div role="tabpanel" id="p0" aria-labelledby="t0">
+        <h3>Shock waves that form on their own</h3>
+        <div class="viz"><svg viewBox="0 0 320 170" aria-label="Supersonic flow over a wedge with an oblique shock">
+          <path class="flowln" d="M0 30 H140 L320 0"/><path class="flowln" d="M0 60 H170 L320 33"/><path class="flowln" d="M0 90 H200 L320 69"/><path class="flowln" d="M0 120 H230 L320 104"/>
+          <path class="shock" d="M110 150 L300 18"/>
+          <path d="M110 150 L320 113 L320 150 Z" fill="var(--ink)"/>
+          <text x="60" y="78" font-size="11" fill="#d6283b">oblique shock ↘</text><text x="8" y="160" font-size="11" fill="var(--mut)">Ma 2.5 →</text>
+        </svg></div>
+        <p>The high-speed lab runs a shock-capturing finite-volume solver. Shocks, expansion fans and transonic shock pockets appear because the equations produce them, not because they were drawn in.</p>
+        <a class="try" href="compressible/#wedge">Try the Mach 2.5 wedge →</a>
+      </div>
+      <div role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+        <h3>Draw a shape, see its aerodynamics</h3>
+        <div class="viz" style="padding:0;overflow:hidden"><canvas id="mini" width="150" height="60" style="width:100%;aspect-ratio:5/2;touch-action:none;cursor:crosshair;image-rendering:auto" aria-label="Live mini wind tunnel. Drag to draw obstacles."></canvas></div>
+        <div class="ctl"><button id="mDraw" aria-pressed="true">Draw</button><button id="mErase" aria-pressed="false">Erase</button><button id="mClear">Clear</button><button id="mReset">Cylinder</button><span style="font-size:14px;color:var(--mut)">Drag on the tunnel. It is live.</span></div>
+        <p>Sketch any body, a car, a bird, your initials, and the solver computes the flow round it in real time: wakes, vortex shedding, and in the full lab, the lift and drag on your shape.</p>
+        <a class="try" href="incompressible/">Draw in the full wind tunnel →</a>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+        <h3>Compare schemes on a real shock</h3>
+        <div class="viz"><canvas id="sod" width="640" height="300" aria-label="Density in a shock tube for the chosen scheme"></canvas></div>
+        <div class="ctl" id="schemes">
+          <button data-s="0" aria-pressed="false">Rusanov</button><button data-s="1" aria-pressed="false">HLL</button><button data-s="2" aria-pressed="true">HLLC</button><button data-s="3" aria-pressed="false">Roe</button>
+          <button data-o="1" aria-pressed="false">1st order</button><button data-o="2" aria-pressed="true">MUSCL</button>
+        </div>
+        <div class="out" id="sodOut"></div>
+        <p>Sod's shock tube, solved live on 100 cells, against a fine-grid reference (grey). Pick a flux and order and watch how sharply the shock and contact surface are captured.</p>
+        <a class="try" href="compressible/#bow">Try it on a bow shock →</a>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <h3>Every airfoil in the UIUC database</h3>
+        <div class="viz"><svg viewBox="0 0 320 120" aria-label="Airfoil shape"><path id="foil" d=""/><text id="foilN" x="10" y="112" font-size="13" fill="var(--ink)"></text></svg></div>
+        <div class="ctl"><button id="fPrev" aria-label="Previous airfoil">←</button><button id="fNext" aria-label="Next airfoil">→</button><span style="font-size:14px;color:var(--mut)">6 of 2,050 shown here</span></div>
+        <p>All 2,050 sections the airfoiltools.com site uses, searchable by name, plus NACA 4- and 5-digit generators and your own pasted coordinates.</p>
+        <a class="try" href="compressible/#rae">Try the RAE 2822 at Ma 0.73 →</a>
+      </div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <h3>Check the simulation against theory</h3>
+        <div class="viz"><svg viewBox="0 0 320 160" id="tbm" aria-label="Oblique shock angle for the chosen Mach number and wedge angle">
+          <path id="tw" fill="var(--ink)"/><path id="ts" stroke="#d6283b" stroke-width="3" fill="none"/><path d="M40 140 H310" stroke="var(--line)"/><text id="tl" x="200" y="24" font-size="12" fill="#d6283b"></text>
+        </svg></div>
+        <div class="ctl">
+          <label>Mach <input type="range" id="tM" min="1.2" max="4" step="0.05" value="2.5"><output id="tMo">2.50</output></label>
+          <label>Wedge θ <input type="range" id="tT" min="2" max="40" step="1" value="10"><output id="tTo">10°</output></label>
+        </div>
+        <div class="out" id="tOut"></div>
+        <p>This is the exact θ–β–M relation. The lab shows it, and Ackeret, Prandtl–Glauert and Strouhal results, beside your run, with a boundary-layer probe for viscous flow.</p>
+        <a class="try" href="compressible/#ramp">Try the Mach 3 ramp →</a>
+      </div>
+      <div role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <h3>From vortex streets to bow shocks</h3>
+        <div class="viz"><svg viewBox="0 0 320 150" aria-label="Kármán vortex street behind a cylinder">
+          <circle cx="50" cy="75" r="18" fill="var(--ink)"/>
+          <g class="vx">
+            <g><circle class="spin" cx="100" cy="58" r="12" fill="none" stroke="#d6283b" stroke-width="3" stroke-dasharray="40 30"/><circle class="spin ccw" cx="160" cy="92" r="12" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="40 30"/><circle class="spin" cx="220" cy="58" r="13" fill="none" stroke="#d6283b" stroke-width="3" stroke-dasharray="40 30"/><circle class="spin ccw" cx="280" cy="92" r="14" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="40 30"/><circle class="spin" cx="340" cy="58" r="15" fill="none" stroke="#d6283b" stroke-width="3" stroke-dasharray="40 30"/><circle class="spin ccw" cx="400" cy="92" r="15" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="40 30"/></g>
+          </g>
+          <text x="8" y="142" font-size="11" fill="var(--mut)">Re ≈ 150, alternating vortices</text>
+        </svg></div>
+        <p>Vortex shedding, laminar wakes and airfoil stall in the low-speed tunnel. Transonic shock pockets, oblique shocks and bow shocks up to Mach 4 in the high-speed lab.</p>
+        <a class="try" href="incompressible/#karman">Try the Kármán street →</a>
+      </div>
+      <div role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <h3>Open it anywhere</h3>
+        <div class="viz" style="padding:28px 18px"><div class="url">thefluidphysics.github.io</div><div class="ctl"><button id="copy">Copy link</button><span id="copied" style="font-size:14px;color:var(--mut)"></span></div></div>
+        <p>No licence, account or download. Everything runs in your browser on a laptop, tablet or phone, so you can explore flows between lectures or on the bus.</p>
+        <a class="try" href="incompressible/">Start with the low-speed tunnel →</a>
+      </div>
+    </div>
+  </div>
+  <p style="margin:28px 0 0">It is built for students learning aerodynamics and CFD, to see what the equations actually do before setting up a full case in Fluent, OpenFOAM or SU2.</p>
+<script>
+{
+const $=i=>document.getElementById(i),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- tabs with auto-advance until the visitor interacts ----
+const tabs=[...document.querySelectorAll('#tabs [role=tab]')];let cur=0,auto=!reduce,timer=null;
+function show(k,user){
+  if(user){auto=false;clearTimeout(timer);}
+  tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;const pr=t.querySelector('.prog');pr.classList.remove('run');if(on&&auto){void pr.offsetWidth;pr.classList.add('run');}});
+  cur=k;const id=tabs[k].getAttribute('aria-controls');if(id==='p1')sodDraw();if(id==='p3')tbm();miniOn=id==='p6';if(miniOn)miniLoop();
+  if(auto){clearTimeout(timer);timer=setTimeout(()=>show((cur+1)%tabs.length),7000);}
+}
+tabs.forEach((t,j)=>{t.addEventListener('click',()=>{show(j,true);if(matchMedia('(max-width:800px)').matches)document.querySelector('.stage').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});});t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(j+d+tabs.length)%tabs.length;show(n,true);tabs[n].focus();}});});
+document.querySelector('.stage').addEventListener('pointerdown',()=>{if(auto){auto=false;clearTimeout(timer);tabs[cur].querySelector('.prog').classList.remove('run');}});
+
+// ---- count-up stats ----
+const st=document.querySelectorAll('#stats b');
+const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+  st.forEach(b=>{const n=+b.dataset.n,f=b.dataset.f,fmt=v=>f==='m'?v.toFixed(1):f==='z'?'0':Math.round(v).toLocaleString('en-GB');
+    if(reduce||!n){b.textContent=fmt(n);return;}const t0=performance.now();
+    const step=t=>{const a=Math.min(1,(t-t0)/1400),e=1-(1-a)**3;b.textContent=fmt(n*e);if(a<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+},{threshold:.4});io.observe($('stats'));
+
+// ---- 1D Sod shock tube ----
+const G=1.4,G1=G-1;
+function flux(S,rl,ul,pl,rr,ur,pr){
+  const al=Math.sqrt(G*pl/rl),ar=Math.sqrt(G*pr/rr),El=pl/G1+0.5*rl*ul*ul,Er=pr/G1+0.5*rr*ur*ur;
+  const f=[rl*ul,rl*ul*ul+pl,ul*(El+pl)],g=[rr*ur,rr*ur*ur+pr,ur*(Er+pr)],Ul=[rl,rl*ul,El],Ur=[rr,rr*ur,Er];
+  if(S===3){const sl=Math.sqrt(rl),sr=Math.sqrt(rr),u=(sl*ul+sr*ur)/(sl+sr),H=(sl*(El+pl)/rl+sr*(Er+pr)/rr)/(sl+sr),c2=G1*(H-0.5*u*u);
+    if(c2>0){const c=Math.sqrt(c2),r=sl*sr,du=ur-ul,dp=pr-pl,a1=(dp-r*c*du)/(2*c2),a2=(rr-rl)-dp/c2,a3=(dp+r*c*du)/(2*c2);
+      let l1=Math.abs(u-c),l2=Math.abs(u),l3=Math.abs(u+c);const d=0.1*c;if(l1<d)l1=(l1*l1+d*d)/(2*d);if(l3<d)l3=(l3*l3+d*d)/(2*d);
+      const k1=l1*a1,k2=l2*a2,k3=l3*a3;
+      return[0.5*(f[0]+g[0]-(k1+k2+k3)),0.5*(f[1]+g[1]-(k1*(u-c)+k2*u+k3*(u+c))),0.5*(f[2]+g[2]-(k1*(H-u*c)+k2*0.5*u*u+k3*(H+u*c)))];}S=0;}
+  if(S===0){const s=Math.max(Math.abs(ul)+al,Math.abs(ur)+ar);return f.map((v,i)=>0.5*(v+g[i]-s*(Ur[i]-Ul[i])));}
+  const SL=Math.min(ul-al,ur-ar),SR=Math.max(ul+al,ur+ar);
+  if(SL>=0)return f;if(SR<=0)return g;
+  if(S===1)return f.map((v,i)=>(SR*v-SL*g[i]+SL*SR*(Ur[i]-Ul[i]))/(SR-SL));
+  const sS=(pr-pl+rl*ul*(SL-ul)-rr*ur*(SR-ur))/(rl*(SL-ul)-rr*(SR-ur));
+  const side=sS>=0?[rl,ul,pl,El,SL,f,Ul]:[rr,ur,pr,Er,SR,g,Ur],[r,u,p,E,SK,F,U]=side,c=r*(SK-u)/(SK-sS);
+  const Us=[c,c*sS,c*(E/r+(sS-u)*(sS+p/(r*(SK-u))))];return F.map((v,i)=>v+SK*(Us[i]-U[i]));
+}
+const mm=(a,b)=>a*b<=0?0:(a>0?1:-1)*Math.min(Math.abs(a),Math.abs(b));
+function sod(N,S,O){
+  const dx=1/N;let Q=[new Float64Array(N),new Float64Array(N),new Float64Array(N)];
+  for(let i=0;i<N;i++){const L=(i+0.5)*dx<0.5,r=L?1:0.125,p=L?1:0.1;Q[0][i]=r;Q[1][i]=0;Q[2][i]=p/G1;}
+  const prim=q=>{const P=[[],[],[]];for(let i=0;i<N;i++){const r=q[0][i],u=q[1][i]/r;P[0][i]=r;P[1][i]=u;P[2][i]=G1*(q[2][i]-0.5*r*u*u);}return P;};
+  const R=q=>{const P=prim(q),D=[new Float64Array(N),new Float64Array(N),new Float64Array(N)],at=(k,i)=>P[k][Math.max(0,Math.min(N-1,i))];
+    for(let f=0;f<=N;f++){const L=[0,1,2].map(k=>at(k,f-1)),Rr=[0,1,2].map(k=>at(k,f));
+      if(O===2)for(let k=0;k<3;k++){L[k]+=0.5*mm(at(k,f-1)-at(k,f-2),at(k,f)-at(k,f-1));Rr[k]-=0.5*mm(at(k,f)-at(k,f-1),at(k,f+1)-at(k,f));}
+      const F=flux(S,L[0],L[1],L[2],Rr[0],Rr[1],Rr[2]);for(let k=0;k<3;k++){if(f>0)D[k][f-1]-=F[k]/dx;if(f<N)D[k][f]+=F[k]/dx;}}
+    return[D,P];};
+  let t=0;while(t<0.2){const [D,P]=R(Q);let sm=0;for(let i=0;i<N;i++)sm=Math.max(sm,Math.abs(P[1][i])+Math.sqrt(G*P[2][i]/P[0][i]));
+    const dt=Math.min(0.4*dx/sm,0.2-t),Q1=Q.map((a,k)=>a.map((v,i)=>v+dt*D[k][i]));const [D2]=R(Q1);
+    Q=Q.map((a,k)=>a.map((v,i)=>0.5*v+0.5*(Q1[k][i]+dt*D2[k][i])));t+=dt;}
+  return Array.from(Q[0]);
+}
+let ref=null,sS=2,sO=2;
+function sodDraw(){
+  const c=$('sod'),g=c.getContext('2d'),W=c.width,H=c.height,pad=34,col=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;c.after(e);const r=getComputedStyle(e).color;e.remove();return r;},cs={getPropertyValue:col};
+  if(!ref)ref=sod(800,2,2);const r=sod(100,sS,sO);
+  g.clearRect(0,0,W,H);g.font='20px Inter,sans-serif';g.fillStyle=cs.getPropertyValue('--mut');g.strokeStyle=cs.getPropertyValue('--line');g.lineWidth=2;
+  g.beginPath();g.moveTo(pad,10);g.lineTo(pad,H-pad);g.lineTo(W-8,H-pad);g.stroke();g.fillText('density',pad+6,26);g.fillText('x',W-24,H-10);
+  const X=x=>pad+(W-pad-10)*x,Y=v=>H-pad-(H-pad-14)*v/1.05;
+  const line=(a,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();a.forEach((v,i)=>{const x=X((i+0.5)/a.length),y=Y(v);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();};
+  line(ref,cs.getPropertyValue('--mut'),2);line(r,cs.getPropertyValue('--acc'),4);
+  g.fillStyle=cs.getPropertyValue('--acc');r.forEach((v,i)=>{g.beginPath();g.arc(X((i+0.5)/100),Y(v),3.2,0,7);g.fill();});
+  let n=0;for(let i=0;i<100;i++){const x=(i+0.5)/100;if(x>0.75&&x<0.95&&r[i]>0.139&&r[i]<0.251)n++;}
+  let m=0;for(let i=0;i<100;i++){const x=(i+0.5)/100;if(x>0.6&&x<0.8&&r[i]>0.30&&r[i]<0.40)m++;}
+  $('sodOut').textContent=`Shock spread over ${n} cell${n===1?'':'s'}, contact surface over ${m}`;
+}
+$('schemes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){sS=+b.dataset.s;$('schemes').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));}
+  else{sO=+b.dataset.o;$('schemes').querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));}
+  sodDraw();});
+
+// ---- airfoil carousel ----
+const FOILS=[["NACA 0012", "M310.0 59.6 L309.7 59.6 L307.0 59.2 L301.7 58.5 L293.9 57.4 L283.7 56.1 L271.2 54.6 L256.8 52.9 L240.7 51.1 L223.1 49.3 L204.4 47.5 L184.9 45.9 L165.0 44.5 L145.0 43.3 L125.2 42.5 L106.1 42.0 L87.9 42.2 L71.0 42.8 L55.7 43.9 L42.3 45.6 L30.9 47.8 L21.9 50.4 L15.3 53.3 L11.3 56.7 L10.0 60.0 L11.3 63.3 L15.3 66.7 L21.9 69.6 L30.9 72.2 L42.3 74.4 L55.7 76.1 L71.0 77.2 L87.9 77.8 L106.1 78.0 L125.2 77.5 L145.0 76.7 L165.0 75.5 L184.9 74.1 L204.4 72.5 L223.1 70.7 L240.7 68.9 L256.8 67.1 L271.2 65.4 L283.7 63.9 L293.9 62.6 L301.7 61.5 L307.0 60.8 L309.7 60.4 L310.0 60.4Z"], ["Clark Y", "M310.0 59.8 L309.7 59.7 L307.0 59.1 L301.7 57.9 L293.9 56.0 L283.7 53.8 L271.2 51.1 L256.8 48.1 L240.7 45.1 L223.1 42.1 L204.4 39.2 L184.9 36.7 L165.0 34.6 L145.0 33.2 L125.2 32.6 L106.1 32.6 L87.9 33.3 L71.0 34.7 L55.7 37.2 L42.3 40.5 L30.9 44.2 L21.9 48.3 L15.3 53.0 L11.3 57.1 L10.0 60.0 L11.3 63.3 L15.3 65.8 L21.9 67.3 L30.9 68.3 L42.3 68.9 L55.7 69.1 L71.0 68.9 L87.9 68.3 L106.1 67.7 L125.2 67.0 L145.0 66.2 L165.0 65.5 L184.9 64.8 L204.4 64.0 L223.1 63.4 L240.7 62.7 L256.8 62.1 L271.2 61.6 L283.7 61.1 L293.9 60.8 L301.7 60.5 L307.0 60.3 L309.7 60.2 L310.0 60.2Z"], ["RAE 2822", "M310.0 60.0 L309.7 59.9 L307.0 59.4 L301.7 58.3 L293.9 56.8 L283.7 55.0 L271.2 52.9 L256.8 50.6 L240.7 48.3 L223.1 46.1 L204.4 44.1 L184.9 42.5 L165.0 41.5 L145.0 41.2 L125.2 41.3 L106.1 41.9 L87.9 43.0 L71.0 44.4 L55.7 46.1 L42.3 48.1 L30.9 50.3 L21.9 52.6 L15.3 55.0 L11.3 57.5 L10.0 60.0 L11.3 62.5 L15.3 65.1 L21.9 67.6 L30.9 69.9 L42.3 72.0 L55.7 73.9 L71.0 75.5 L87.9 76.8 L106.1 77.6 L125.2 77.6 L145.0 76.6 L165.0 74.6 L184.9 72.0 L204.4 69.2 L223.1 66.5 L240.7 64.1 L256.8 62.2 L271.2 60.8 L283.7 60.0 L293.9 59.7 L301.7 59.7 L307.0 59.9 L309.7 60.0 L310.0 60.0Z"], ["NASA SC(2)-0714", "M310.0 62.9 L309.7 62.7 L307.0 61.9 L301.7 60.3 L293.9 58.0 L283.7 55.3 L271.2 52.4 L256.8 49.4 L240.7 46.7 L223.1 44.3 L204.4 42.3 L184.9 40.8 L165.0 39.8 L145.0 39.2 L125.2 39.0 L106.1 39.2 L87.9 39.9 L71.0 40.9 L55.7 42.3 L42.3 44.1 L30.9 46.1 L21.9 48.5 L15.3 51.6 L11.3 55.4 L10.0 60.0 L11.3 64.7 L15.3 68.4 L21.9 71.4 L30.9 73.9 L42.3 75.9 L55.7 77.7 L71.0 79.1 L87.9 80.2 L106.1 80.8 L125.2 80.9 L145.0 80.3 L165.0 78.9 L184.9 76.2 L204.4 72.5 L223.1 68.4 L240.7 64.6 L256.8 61.8 L271.2 60.4 L283.7 60.4 L293.9 61.4 L301.7 62.8 L307.0 64.1 L309.7 64.9 L310.0 65.0Z"], ["Selig S1223", "M310.0 60.0 L309.7 59.7 L307.0 57.4 L301.7 53.5 L293.9 49.9 L283.7 46.3 L271.2 42.6 L256.8 39.1 L240.7 35.6 L223.1 32.3 L204.4 29.2 L184.9 26.5 L165.0 24.0 L145.0 21.8 L125.2 20.2 L106.1 19.4 L87.9 19.8 L71.0 22.0 L55.7 25.6 L42.3 30.3 L30.9 35.8 L21.9 41.9 L15.3 48.1 L11.3 54.5 L10.0 60.2 L11.3 63.8 L15.3 64.7 L21.9 64.7 L30.9 64.1 L42.3 63.0 L55.7 61.1 L71.0 58.4 L87.9 55.2 L106.1 51.9 L125.2 48.8 L145.0 46.2 L165.0 44.1 L184.9 42.7 L204.4 42.0 L223.1 42.2 L240.7 43.0 L256.8 44.5 L271.2 46.7 L283.7 49.3 L293.9 52.2 L301.7 55.3 L307.0 58.1 L309.7 59.8 L310.0 60.0Z"], ["Eppler 387", "M310.0 60.0 L309.7 60.0 L307.0 59.6 L301.7 58.7 L293.9 57.5 L283.7 55.8 L271.2 53.8 L256.8 51.5 L240.7 48.8 L223.1 46.1 L204.4 43.2 L184.9 40.5 L165.0 38.0 L145.0 36.2 L125.2 35.4 L106.1 35.5 L87.9 36.5 L71.0 38.3 L55.7 40.7 L42.3 43.6 L30.9 46.9 L21.9 50.5 L15.3 54.1 L11.3 57.3 L10.0 59.3 L11.3 61.6 L15.3 63.0 L21.9 63.9 L30.9 64.4 L42.3 64.5 L55.7 64.3 L71.0 63.9 L87.9 63.3 L106.1 62.6 L125.2 61.9 L145.0 61.2 L165.0 60.5 L184.9 60.0 L204.4 59.5 L223.1 59.2 L240.7 59.0 L256.8 59.0 L271.2 59.0 L283.7 59.2 L293.9 59.4 L301.7 59.6 L307.0 59.8 L309.7 60.0 L310.0 60.0Z"]];let fi=0,ft=null;
+function foil(k){fi=(k+FOILS.length)%FOILS.length;$('foil').setAttribute('d',FOILS[fi][1]);$('foil').style.d=`path("${FOILS[fi][1]}")`;$('foilN').textContent=FOILS[fi][0];}
+function foilAuto(){clearInterval(ft);if(!reduce)ft=setInterval(()=>foil(fi+1),2200);}
+$('fPrev').addEventListener('click',()=>{foil(fi-1);clearInterval(ft);});$('fNext').addEventListener('click',()=>{foil(fi+1);clearInterval(ft);});
+foil(0);foilAuto();
+
+// ---- θ-β-M ----
+function beta(M,th){const f=b=>Math.atan(2/Math.tan(b)*(M*M*Math.sin(b)**2-1)/(M*M*(G+Math.cos(2*b))+2));
+  let b0=Math.asin(1/M),bm=b0,tm=0;for(let b=b0;b<Math.PI/2;b+=0.001){const t=f(b);if(t>tm){tm=t;bm=b;}}
+  if(th>tm)return{det:true,tm};let lo=b0,hi=bm;for(let k=0;k<50;k++){const mi=(lo+hi)/2;if(f(mi)<th)lo=mi;else hi=mi;}return{b:(lo+hi)/2,tm};}
+function tbm(){
+  const M=+$('tM').value,T=+$('tT').value,th=T*Math.PI/180,r=beta(M,th),x0=70,y0=140,L=240;
+  $('tMo').textContent=M.toFixed(2);$('tTo').textContent=T+'°';
+  $('tw').setAttribute('d',`M${x0} ${y0} L${x0+L} ${y0-L*Math.tan(th)} L${x0+L} ${y0} Z`);
+  if(r.det){$('ts').setAttribute('d',`M${x0-26} ${y0} Q${x0-34} ${y0-70} ${x0-6} ${y0-130}`);$('tl').textContent='detached bow shock';
+    $('tOut').textContent=`Detached: θ is above θmax = ${(r.tm*180/Math.PI).toFixed(1)}° at Mach ${M.toFixed(2)}`;}
+  else{const b=r.b,len=Math.min(260,130/Math.sin(b));$('ts').setAttribute('d',`M${x0} ${y0} L${x0+len*Math.cos(b)} ${y0-len*Math.sin(b)}`);$('tl').textContent='oblique shock';
+    $('tOut').textContent=`Shock angle β = ${(b*180/Math.PI).toFixed(1)}°`;}
+}
+['tM','tT'].forEach(id=>$(id).addEventListener('input',tbm));tbm();
+
+// ---- mini lattice Boltzmann tunnel ----
+const MX=150,MY=60,MN=MX*MY,w9=4/9,w1=1/9,w36=1/36,U0=0.1,NU=0.012;
+const A=()=>new Float32Array(MN);const f0=A(),fN=A(),fS=A(),fE=A(),fW=A(),fNE=A(),fNW=A(),fSE=A(),fSW=A(),ux=A(),uy=A(),bar=new Uint8Array(MN);
+const mc=$('mini'),mx=mc.getContext('2d'),img=mx.createImageData(MX,MY);let miniOn=false,miniRun=false,erase=false;
+function eq(i,u,v){const us=u*u+v*v,b=1-1.5*us,u3=3*u,v3=3*v,uv=2*u*v;f0[i]=w9*b;fE[i]=w1*(b+u3+4.5*u*u);fW[i]=w1*(b-u3+4.5*u*u);fN[i]=w1*(b+v3+4.5*v*v);fS[i]=w1*(b-v3+4.5*v*v);fNE[i]=w36*(b+u3+v3+4.5*(us+uv));fSE[i]=w36*(b+u3-v3+4.5*(us-uv));fNW[i]=w36*(b-u3+v3+4.5*(us-uv));fSW[i]=w36*(b-u3-v3+4.5*(us+uv));ux[i]=u;uy[i]=v;}
+function cyl(){bar.fill(0);for(let y=0;y<MY;y++)for(let x=0;x<MX;x++)if((x-30)**2+(y-30.4)**2<=36)bar[x+y*MX]=1;for(let i=0;i<MN;i++)eq(i,U0,0);}
+function mstep(){
+  const om=1/(3*NU+0.5);
+  for(let y=1;y<MY-1;y++)for(let x=1;x<MX-1;x++){const i=x+y*MX;if(bar[i]){ux[i]=uy[i]=0;continue;}
+    const r=f0[i]+fN[i]+fS[i]+fE[i]+fW[i]+fNE[i]+fSE[i]+fNW[i]+fSW[i],u=(fE[i]+fNE[i]+fSE[i]-fW[i]-fNW[i]-fSW[i])/r,v=(fN[i]+fNE[i]+fNW[i]-fS[i]-fSE[i]-fSW[i])/r;
+    ux[i]=u;uy[i]=v;const o9=w1*r,o36=w36*r,u3=3*u,v3=3*v,u2=u*u,v2=v*v,uv=2*u*v,us=u2+v2,b=1-1.5*us;
+    f0[i]+=om*(w9*r*b-f0[i]);fE[i]+=om*(o9*(b+u3+4.5*u2)-fE[i]);fW[i]+=om*(o9*(b-u3+4.5*u2)-fW[i]);fN[i]+=om*(o9*(b+v3+4.5*v2)-fN[i]);fS[i]+=om*(o9*(b-v3+4.5*v2)-fS[i]);
+    fNE[i]+=om*(o36*(b+u3+v3+4.5*(us+uv))-fNE[i]);fSE[i]+=om*(o36*(b+u3-v3+4.5*(us-uv))-fSE[i]);fNW[i]+=om*(o36*(b-u3+v3+4.5*(us-uv))-fNW[i]);fSW[i]+=om*(o36*(b-u3-v3+4.5*(us+uv))-fSW[i]);}
+  for(let y=MY-2;y>0;y--)for(let x=1;x<MX-1;x++){const i=x+y*MX;fN[i]=fN[i-MX];fNW[i]=fNW[i-MX+1];}
+  for(let y=MY-2;y>0;y--)for(let x=MX-2;x>0;x--){const i=x+y*MX;fE[i]=fE[i-1];fNE[i]=fNE[i-MX-1];}
+  for(let y=1;y<MY-1;y++)for(let x=MX-2;x>0;x--){const i=x+y*MX;fS[i]=fS[i+MX];fSE[i]=fSE[i+MX-1];}
+  for(let y=1;y<MY-1;y++)for(let x=1;x<MX-1;x++){const i=x+y*MX;fW[i]=fW[i+1];fSW[i]=fSW[i+MX+1];}
+  for(let y=1;y<MY-1;y++)for(let x=1;x<MX-1;x++){const i=x+y*MX;if(!bar[i])continue;fE[i+1]=fW[i];fW[i-1]=fE[i];fN[i+MX]=fS[i];fS[i-MX]=fN[i];fNE[i+MX+1]=fSW[i];fNW[i+MX-1]=fSE[i];fSE[i-MX+1]=fNW[i];fSW[i-MX-1]=fNE[i];}
+  for(let x=0;x<MX;x++){eq(x,U0,0);eq(x+(MY-1)*MX,U0,0);}for(let y=1;y<MY-1;y++){eq(y*MX,U0,0);eq(MX-1+y*MX,U0,0);}
+}
+function mdraw(){
+  const dk=matchMedia('(prefers-color-scheme: dark)').matches,F=dk?[13,14,24]:[255,255,255],Ng=dk?[110,132,255]:[29,43,216],Ps=dk?[255,108,124]:[206,32,52],So=dk?[226,226,236]:[20,17,15],d=img.data;
+  for(let y=0;y<MY;y++)for(let x=0;x<MX;x++){const i=x+y*MX,o=i*4;let c=F;
+    if(bar[i])c=So;else if(x>0&&y>0&&x<MX-1&&y<MY-1){const w=(ux[i+MX]-ux[i-MX]-(uy[i+1]-uy[i-1]))*0.5*12/U0,t=Math.tanh(w/3),a=Math.abs(t)**0.8,C=t<0?Ng:Ps;c=[0,1,2].map(k=>F[k]+(C[k]-F[k])*a);}
+    d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255;}
+  mx.putImageData(img,0,0);
+}
+function miniLoop(){if(miniRun)return;miniRun=true;const fr=()=>{if(!miniOn||!$('p6').offsetParent){miniRun=false;return;}for(let k=0;k<(reduce?2:8);k++)mstep();if(!Number.isFinite(ux[MN>>1]))cyl();mdraw();requestAnimationFrame(fr);};requestAnimationFrame(fr);}
+let painting=false;
+function paint(e){const r=mc.getBoundingClientRect(),gx=Math.floor((e.clientX-r.left)/r.width*MX),gy=Math.floor((e.clientY-r.top)/r.height*MY);
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(dx*dx+dy*dy>5)continue;const x=gx+dx,y=gy+dy;if(x>2&&x<MX-3&&y>2&&y<MY-3){const i=x+y*MX;if(erase){if(bar[i]){bar[i]=0;eq(i,0,0);}}else bar[i]=1;}}}
+mc.addEventListener('pointerdown',e=>{painting=true;mc.setPointerCapture(e.pointerId);paint(e);if(auto){auto=false;clearTimeout(timer);}});
+mc.addEventListener('pointermove',e=>{if(painting)paint(e);});mc.addEventListener('pointerup',()=>painting=false);mc.addEventListener('pointercancel',()=>painting=false);
+$('mDraw').addEventListener('click',()=>{erase=false;$('mDraw').setAttribute('aria-pressed',true);$('mErase').setAttribute('aria-pressed',false);});
+$('mErase').addEventListener('click',()=>{erase=true;$('mErase').setAttribute('aria-pressed',true);$('mDraw').setAttribute('aria-pressed',false);});
+$('mClear').addEventListener('click',()=>{bar.fill(0);for(let i=0;i<MN;i++)eq(i,U0,0);});
+$('mReset').addEventListener('click',cyl);
+cyl();mdraw();
+
+// ---- copy link ----
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://thefluidphysics.github.io');$('copied').textContent='Copied';}catch(e){$('copied').textContent='Select the address above to copy it';}});
+
+show(0);
+}
+</script>
 </section>
+
 <footer>© 2026 Sarthak Inamdar. All rights reserved. The text, design and code of this site belong to the author and may not be copied or reused without permission.<br>Airfoil coordinates: UIUC Airfoil Coordinates Database, credited to its original authors. These are teaching tools: results are approximate.</footer>
 </main>
 </body>
