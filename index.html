@@ -14,7 +14,10 @@ main{max-width:1000px;margin:0 auto;padding:48px 16px}
 h1{font:500 clamp(36px,6vw,56px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
 h1 small{display:block;font-size:.55em;margin-top:6px}
 .by{color:var(--ink);font-weight:600;margin:0 0 18px}
-p{color:var(--mut);max-width:62ch;margin:0 0 32px}
+p{color:var(--mut);margin:0 0 32px;text-align:justify;hyphens:auto;text-wrap:pretty}
+.pts span{display:block;text-align:justify;hyphens:auto}
+footer{text-align:justify}
+@media(max-width:600px){p,.pts span,footer{text-align:left}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 a.card{display:block;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:inherit;text-decoration:none}
 a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}
@@ -24,7 +27,7 @@ a.card p{margin:0 0 14px}
 .why{margin-top:48px}
 .why h2{font:500 32px/1.1 Spectral,Georgia,serif;margin:0 0 8px}
 .why>p{margin:0 0 20px}
-.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 36px;margin:0;padding:0;list-style:none}
 .pts li{border-top:2px solid var(--acc);padding-top:10px}
 .pts b{display:block;margin-bottom:4px}
 .pts span{color:var(--mut);font-size:16px}
@@ -59,7 +62,7 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
     <li><b>Low speed to Mach 4 in one place</b><span>Vortex shedding and stall in the low-speed tunnel, then transonic and supersonic flow in the high-speed lab.</span></li>
     <li><b>Nothing to install</b><span>Runs on any laptop or phone browser, with no licence, account or download.</span></li>
   </ul>
-  <p style="margin-top:24px">It is built for students learning aerodynamics and CFD, to see what the equations actually do before setting up a full case in Fluent, OpenFOAM or SU2.</p>
+  <p style="margin:24px 0 0">It is built for students learning aerodynamics and CFD, to see what the equations actually do before setting up a full case in Fluent, OpenFOAM or SU2.</p>
 </section>
 <footer>© 2026 Sarthak Inamdar. All rights reserved. The text, design and code of this site belong to the author and may not be copied or reused without permission.<br>Airfoil coordinates: UIUC Airfoil Coordinates Database, credited to its original authors. These are teaching tools: results are approximate.</footer>
 </main>
