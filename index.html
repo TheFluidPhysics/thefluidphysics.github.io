@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Fluid Physics</title>
+<title>The Fluid Physics – Flow Visualisation Lab</title>
 <meta name="description" content="Two browser-based fluid dynamics simulators: a lattice Boltzmann wind tunnel for incompressible flow and a finite-volume solver for compressible, transonic and supersonic flow.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +11,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
 main{max-width:1000px;margin:0 auto;padding:48px 16px}
-h1{font:500 clamp(36px,6vw,56px)/1.05 Spectral,Georgia,serif;margin:0 0 12px}
+h1{font:500 clamp(36px,6vw,56px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
+h1 small{display:block;font-size:.55em;margin-top:6px}
+.by{color:var(--ink);font-weight:600;margin:0 0 18px}
 p{color:var(--mut);max-width:62ch;margin:0 0 32px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 a.card{display:block;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:inherit;text-decoration:none}
@@ -24,8 +26,9 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
 </head>
 <body>
 <main>
-<h1>The Fluid Physics</h1>
-<p>Flow lab: two fluid dynamics simulators that run entirely in your browser. No installation is needed.</p>
+<h1>The Fluid Physics<small>Flow Visualisation Lab</small></h1>
+<p class="by">By Sarthak Inamdar</p>
+<p>Flow Visualisation Lab is a set of interactive fluid dynamics simulators that run in your web browser, with no software to install. Pick a body, set the flow conditions and watch the physics happen in real time: vortices shedding behind a cylinder, an airfoil stalling, shock waves forming at supersonic speed, and boundary layers growing along a wall. It is built as a learning tool, to make the ideas behind CFD easier to see and explore.</p>
 <div class="cards">
   <a class="card" href="incompressible/">
     <h2>Incompressible wind tunnel</h2>

@@ -1,4 +1,6 @@
-# The Fluid Physics: Flow lab
+# The Fluid Physics – Flow Visualisation Lab
+
+By Sarthak Inamdar
 
 Live at https://thefluidphysics.github.io
 
