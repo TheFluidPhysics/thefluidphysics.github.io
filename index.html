@@ -28,8 +28,132 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
 </head>
 <body>
 <main>
+
 <h1>The Fluid Physics<small>Flow Visualisation Lab</small></h1>
 <p class="by">By Sarthak Inamdar</p>
+<section class="xmas" id="xmas" aria-label="Santa's sleigh in a live wind tunnel">
+<style>
+.xmas{margin:0 0 24px}
+.xw{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/1;min-height:220px;background:#0b1630}
+.xw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xt{position:absolute;left:16px;bottom:12px;color:#fff;text-shadow:0 1px 6px rgba(5,10,30,.9);max-width:min(70%,460px);pointer-events:none}
+.xt b{display:block;font:500 clamp(20px,3vw,28px)/1.05 Spectral,Georgia,serif;color:#fff}
+.xt span{display:block;font-size:clamp(13px,1.6vw,15px);color:#c9d4ee;margin-top:4px;line-height:1.4}
+.xr{position:absolute;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.xr span{background:rgba(255,255,255,.12);color:#e8eefc;border-radius:999px;padding:6px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.xr b{color:#fff}
+.xr button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.xr button:hover{background:rgba(255,255,255,.12)}
+@media(max-width:600px){.xw{aspect-ratio:2/1;min-height:0}.xr span{display:none}.xt span{display:none}}
+</style>
+  <div class="xw">
+    <canvas id="xc" aria-hidden="true"></canvas>
+    <canvas id="xo" role="img" aria-label="Animated flow field: Santa's sleigh and reindeer flying through the night with swirling wake vortices and snow"></canvas>
+    <div class="xt"><b>Merry Christmas!</b><span>Santa's sleigh in a live wind tunnel. The swirls are its computed wake, and every snowflake is carried by the flow.</span></div>
+    <div class="xr"><span>Re ≈ <b id="xRe">–</b></span><span>Team drag C<sub>d</sub> <b id="xCd">–</b></span><button id="xHide">Hide</button></div>
+  </div>
+<script>
+{
+const box=document.getElementById('xmas');let hidden=false;
+try{hidden=localStorage.getItem('xmas2026-hidden')==='1';}catch(e){}
+if(hidden){box.hidden=true;}else{
+const X=240,Y=80,N=X*Y,w9=4/9,w1=1/9,w36=1/36,U0=0.1,NU=0.02,L=46;
+const A=()=>new Float32Array(N);const f0=A(),fN=A(),fS=A(),fE=A(),fW=A(),fNE=A(),fNW=A(),fSE=A(),fSW=A(),ux=A(),uy=A(),bar=new Uint8Array(N);
+const xc=document.getElementById('xc'),cx=xc.getContext('2d'),xo=document.getElementById('xo'),ox=xo.getContext('2d');
+xc.width=X;xc.height=Y;const img=cx.createImageData(X,Y),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ----- the sleigh team, drawn in grid units (flow from the left, team flying left) -----
+function team(g,col){
+  const F=(c,f)=>{g.fillStyle=col?c:'#000';f();g.fill();},S=(c,w,f)=>{g.strokeStyle=col?c:'#000';g.lineWidth=w;g.lineCap='round';g.beginPath();f();g.stroke();};
+  if(col)S('rgba(255,215,120,.7)',0.5,()=>{g.moveTo(70,39);g.quadraticCurveTo(95,46,124,44);g.moveTo(105,39);g.lineTo(124,44);});
+  // runner and struts
+  S('#f4c542',1.6,()=>{g.moveTo(178,58);g.lineTo(124,58);g.quadraticCurveTo(112,58,114,50);g.quadraticCurveTo(116,46,120,48);});
+  S('#f4c542',1.4,()=>{g.moveTo(132,58);g.lineTo(132,51);g.moveTo(166,58);g.lineTo(166,51);});
+  // sleigh body
+  F('#c1121f',()=>{g.beginPath();g.moveTo(127,52);g.lineTo(172,52);g.quadraticCurveTo(181,52,181,40);g.lineTo(177,31);g.lineTo(161,38);g.lineTo(141,38);g.quadraticCurveTo(133,29,124,33);g.quadraticCurveTo(119,43,127,52);g.closePath();});
+  if(col)S('#f4c542',0.8,()=>{g.moveTo(128,49);g.lineTo(172,49);});
+  // sack
+  F('#7a4a26',()=>{g.beginPath();g.arc(169,30,7.5,0,7);});
+  // Santa
+  F('#d62828',()=>{g.beginPath();g.ellipse(151,31,7,7.5,0,0,7);});
+  F('#f1c27d',()=>{g.beginPath();g.arc(149,20.5,4,0,7);});
+  F('#ffffff',()=>{g.beginPath();g.arc(147.5,23.5,3.2,0,7);});
+  F('#d62828',()=>{g.beginPath();g.moveTo(145,18.5);g.lineTo(153,18.5);g.lineTo(157,12);g.closePath();});
+  if(col){F('#ffffff',()=>{g.beginPath();g.arc(157.5,12,1.4,0,7);});F('#ffffff',()=>{g.beginPath();g.rect(144.5,17.6,9,1.8);});}
+  // two reindeer, Rudolph in front
+  for(const [x0,red] of [[100,false],[64,true]]){
+    F('#8b5a2b',()=>{g.beginPath();g.ellipse(x0,39,10,5,0,0,7);});
+    S('#8b5a2b',2.6,()=>{g.moveTo(x0-7,37);g.lineTo(x0-12,29);});
+    F('#8b5a2b',()=>{g.beginPath();g.ellipse(x0-15,27.5,4.2,2.6,-0.2,0,7);});
+    S('#8b5a2b',1.5,()=>{g.moveTo(x0-6,43);g.lineTo(x0-11,51);g.moveTo(x0-3,43);g.lineTo(x0-6,52);g.moveTo(x0+6,43);g.lineTo(x0+11,50);g.moveTo(x0+8,42);g.lineTo(x0+14,48);});
+    S('#c9a26b',1.1,()=>{g.moveTo(x0-13,25.5);g.lineTo(x0-11,19);g.moveTo(x0-11.8,21.5);g.lineTo(x0-8.5,19.5);g.moveTo(x0-15,25.5);g.lineTo(x0-16,19.5);g.moveTo(x0-15.6,21.5);g.lineTo(x0-18.5,20);});
+    if(red&&col){g.shadowColor='#ff3b3b';g.shadowBlur=8;F('#ff3b3b',()=>{g.beginPath();g.arc(x0-19.3,28,1.6,0,7);});g.shadowBlur=0;}
+  }
+}
+// rasterise the silhouette into the solid mask
+{const m=document.createElement('canvas');m.width=X;m.height=Y;const g=m.getContext('2d');team(g,false);const d=g.getImageData(0,0,X,Y).data;
+ for(let i=0;i<N;i++){const x=i%X,y=(i/X)|0;if(x>2&&x<X-3&&y>2&&y<Y-3&&d[i*4+3]>110)bar[i]=1;}}
+function eq(i,u,v){const us=u*u+v*v,b=1-1.5*us,u3=3*u,v3=3*v,uv=2*u*v;f0[i]=w9*b;fE[i]=w1*(b+u3+4.5*u*u);fW[i]=w1*(b-u3+4.5*u*u);fN[i]=w1*(b+v3+4.5*v*v);fS[i]=w1*(b-v3+4.5*v*v);fNE[i]=w36*(b+u3+v3+4.5*(us+uv));fSE[i]=w36*(b+u3-v3+4.5*(us-uv));fNW[i]=w36*(b-u3+v3+4.5*(us-uv));fSW[i]=w36*(b-u3-v3+4.5*(us+uv));ux[i]=u;uy[i]=v;}
+for(let i=0;i<N;i++)eq(i,U0,0);
+let cd=0,steps=0;
+function step(){
+  const om=1/(3*NU+0.5);
+  for(let y=1;y<Y-1;y++)for(let x=1;x<X-1;x++){const i=x+y*X;if(bar[i]){ux[i]=uy[i]=0;continue;}
+    const r=f0[i]+fN[i]+fS[i]+fE[i]+fW[i]+fNE[i]+fSE[i]+fNW[i]+fSW[i],u=(fE[i]+fNE[i]+fSE[i]-fW[i]-fNW[i]-fSW[i])/r,v=(fN[i]+fNE[i]+fNW[i]-fS[i]-fSE[i]-fSW[i])/r;
+    ux[i]=u;uy[i]=v;const o9=w1*r,o36=w36*r,u3=3*u,v3=3*v,u2=u*u,v2=v*v,uv=2*u*v,us=u2+v2,b=1-1.5*us;
+    f0[i]+=om*(w9*r*b-f0[i]);fE[i]+=om*(o9*(b+u3+4.5*u2)-fE[i]);fW[i]+=om*(o9*(b-u3+4.5*u2)-fW[i]);fN[i]+=om*(o9*(b+v3+4.5*v2)-fN[i]);fS[i]+=om*(o9*(b-v3+4.5*v2)-fS[i]);
+    fNE[i]+=om*(o36*(b+u3+v3+4.5*(us+uv))-fNE[i]);fSE[i]+=om*(o36*(b+u3-v3+4.5*(us-uv))-fSE[i]);fNW[i]+=om*(o36*(b-u3+v3+4.5*(us-uv))-fNW[i]);fSW[i]+=om*(o36*(b-u3-v3+4.5*(us+uv))-fSW[i]);}
+  for(let y=Y-2;y>0;y--)for(let x=1;x<X-1;x++){const i=x+y*X;fN[i]=fN[i-X];fNW[i]=fNW[i-X+1];}
+  for(let y=Y-2;y>0;y--)for(let x=X-2;x>0;x--){const i=x+y*X;fE[i]=fE[i-1];fNE[i]=fNE[i-X-1];}
+  for(let y=1;y<Y-1;y++)for(let x=X-2;x>0;x--){const i=x+y*X;fS[i]=fS[i+X];fSE[i]=fSE[i+X-1];}
+  for(let y=1;y<Y-1;y++)for(let x=1;x<X-1;x++){const i=x+y*X;fW[i]=fW[i+1];fSW[i]=fSW[i+X+1];}
+  let Fx=0;
+  for(let y=2;y<Y-2;y++)for(let x=2;x<X-2;x++){const i=x+y*X;if(!bar[i])continue;
+    const e=fE[i],w=fW[i],n=fN[i],s=fS[i],ne=fNE[i],nw=fNW[i],se=fSE[i],sw=fSW[i];
+    if(!bar[i+1]){fE[i+1]=w;Fx-=w;}if(!bar[i-1]){fW[i-1]=e;Fx+=e;}if(!bar[i+X])fN[i+X]=s;if(!bar[i-X])fS[i-X]=n;
+    if(!bar[i+X+1]){fNE[i+X+1]=sw;Fx-=sw;}if(!bar[i+X-1]){fNW[i+X-1]=se;Fx+=se;}if(!bar[i-X+1]){fSE[i-X+1]=nw;Fx-=nw;}if(!bar[i-X-1]){fSW[i-X-1]=ne;Fx+=ne;}}
+  for(let x=0;x<X;x++){eq(x,U0,0);eq(x+(Y-1)*X,U0,0);}for(let y=1;y<Y-1;y++){eq(y*X,U0,0);eq(X-1+y*X,U0,0);}
+  steps++;const c=2*Fx/(0.5*U0*U0*L);if(Number.isFinite(c))cd+=(c-cd)*(steps<300?0.05:0.003);
+}
+// ----- snow carried by the flow -----
+const NS=420,sx=new Float32Array(NS),sy=new Float32Array(NS),sr=new Float32Array(NS),sa=new Float32Array(NS);
+function flake(k,anywhere){sx[k]=anywhere?Math.random()*X:Math.random()*4;sy[k]=anywhere?Math.random()*Y:Math.random()*Y;sr[k]=0.6+Math.random()*1.4;sa[k]=0.45+Math.random()*0.55;}
+for(let k=0;k<NS;k++)flake(k,true);
+const samp=(a,x,y)=>{const i0=x|0,j0=y|0,fx=x-i0,fy=y-j0,i=i0+j0*X;return a[i]*(1-fx)*(1-fy)+a[i+1]*fx*(1-fy)+a[i+X]*(1-fx)*fy+a[i+X+1]*fx*fy;};
+function snow(dt){for(let k=0;k<NS;k++){let x=sx[k],y=sy[k];
+  if(x<1||x>=X-2||y<1||y>=Y-2){flake(k,false);if(Math.random()<0.35){sx[k]=Math.random()*X;sy[k]=1.2;}continue;}
+  x+=samp(ux,x,y)*dt;y+=samp(uy,x,y)*dt+0.012*sr[k]*dt;
+  if(x>=1&&x<X-2&&y>=1&&y<Y-2&&bar[(x|0)+(y|0)*X]){flake(k,false);continue;}sx[k]=x;sy[k]=y;}}
+// ----- drawing -----
+const BG=[11,22,48],RD=[230,57,70],GR=[42,190,140];
+function field(){const d=img.data,k=L/U0;
+  for(let y=0;y<Y;y++)for(let x=0;x<X;x++){const i=x+y*X,o=i*4;let r=BG[0],g=BG[1],b=BG[2];
+    const sky=y/Y;r+=sky*6;g+=sky*10;b+=sky*18;
+    if(!bar[i]&&x>0&&y>0&&x<X-1&&y<Y-1){const w=(ux[i+X]-ux[i-X]-(uy[i+1]-uy[i-1]))*0.5*k,t=Math.tanh(w/7),a=Math.min(1,Math.abs(t))**1.2*0.75,C=t<0?GR:RD;r+=(C[0]-r)*a;g+=(C[1]-g)*a;b+=(C[2]-b)*a;}
+    d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255;}
+  cx.putImageData(img,0,0);}
+function overlay(){
+  const dpr=devicePixelRatio||1,W=Math.round(xo.clientWidth*dpr),H=Math.round(xo.clientHeight*dpr);
+  if(xo.width!==W||xo.height!==H){xo.width=W;xo.height=H;}
+  ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,W,H);
+  const s=(W/H<2.2?Math.min:Math.max)(W/X,H/Y),ox0=(W-X*s)/2,oy0=(H-Y*s)/2;
+  ox.fillStyle='#fff';
+  for(let k=0;k<NS;k++){ox.globalAlpha=sa[k];ox.beginPath();ox.arc(ox0+sx[k]*s,oy0+sy[k]*s,sr[k]*dpr*1.1,0,7);ox.fill();}
+  ox.globalAlpha=1;ox.setTransform(s,0,0,s,ox0,oy0);team(ox,true);ox.setTransform(1,0,0,1,0,0);
+}
+function fit(){const W=xo.clientWidth,H=xo.clientHeight,s=(W/H<2.2?Math.min:Math.max)(W/X,H/Y);xc.style.width=X*s+'px';xc.style.height=Y*s+'px';xc.style.left=(W-X*s)/2+'px';xc.style.top=(H-Y*s)/2+'px';}
+document.getElementById('xRe').textContent=Math.round(U0*L/NU);
+let vis=true,run=false;
+function frame(){if(!vis||box.hidden){run=false;return;}const n=reduce?2:8;for(let k=0;k<n;k++)step();snow(n);fit();field();overlay();
+  if(steps>400)document.getElementById('xCd').textContent=cd.toFixed(2);
+  if(!Number.isFinite(ux[N>>1])){for(let i=0;i<N;i++)eq(i,U0,0);}requestAnimationFrame(frame);}
+function go(){if(!run){run=true;requestAnimationFrame(frame);}}
+new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting);if(vis)go();}).observe(box);
+document.getElementById('xHide').addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem('xmas2026-hidden','1');}catch(e){}});
+for(let k=0;k<200;k++)step();fit();field();overlay();go();
+}
+}
+</script>
+</section>
 <p>Flow Visualisation Lab is a set of interactive fluid dynamics simulators that run in your web browser, with no software to install. Pick a body, set the flow conditions and watch the physics happen in real time: vortices shedding behind a cylinder, an airfoil stalling, shock waves forming at supersonic speed, and boundary layers growing along a wall. It is built as a learning tool, to make the ideas behind CFD easier to see and explore.</p>
 <div class="cards">
   <a class="card" href="incompressible/">
