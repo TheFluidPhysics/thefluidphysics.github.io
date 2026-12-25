@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Fluid Physics – Flow Visualisation Lab</title>
 <meta name="description" content="Two browser-based fluid dynamics simulators: a lattice Boltzmann wind tunnel for incompressible flow and a finite-volume solver for compressible, transonic and supersonic flow.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Inter:wght@400;600&family=Spectral:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#5b6070,#9ea3b8);--line:light-dark(#e2e4eb,#262a40);--acc:light-dark(#1d2bd8,#8f9aff);--pan:light-dark(#f4f5f9,#14162a)}
 *{box-sizing:border-box}
@@ -36,20 +36,23 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
 .xmas{margin:0 0 24px}
 .xw{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/1;min-height:220px;background:#0b1630}
 .xw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.xt{position:absolute;left:16px;bottom:12px;color:#fff;text-shadow:0 1px 6px rgba(5,10,30,.9);max-width:min(70%,460px);pointer-events:none}
-.xt b{display:block;font:500 clamp(20px,3vw,28px)/1.05 Spectral,Georgia,serif;color:#fff}
+.xt{position:absolute;left:16px;bottom:12px;color:#fff;text-shadow:0 1px 6px rgba(5,10,30,.9);max-width:min(82%,640px);pointer-events:none}
+.xt b{display:block;font:700 clamp(22px,3.6vw,38px)/1.05 "Mountains of Christmas",Spectral,Georgia,serif;letter-spacing:.01em}
+.xt em{font-style:normal}
+.xr1{color:#ff4d5a;text-shadow:0 0 1px #fff,0 2px 10px rgba(0,0,0,.95),0 0 14px rgba(255,77,90,.6)}
+.xg1{color:#3ddc84;text-shadow:0 0 1px #fff,0 2px 10px rgba(0,0,0,.95),0 0 14px rgba(61,220,132,.5)}
 .xt span{display:block;font-size:clamp(13px,1.6vw,15px);color:#c9d4ee;margin-top:4px;line-height:1.4}
 .xr{position:absolute;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 .xr span{background:rgba(255,255,255,.12);color:#e8eefc;border-radius:999px;padding:6px 12px;font-size:13px;font-variant-numeric:tabular-nums}
 .xr b{color:#fff}
 .xr button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .xr button:hover{background:rgba(255,255,255,.12)}
-@media(max-width:600px){.xw{aspect-ratio:2/1;min-height:0}.xr span{display:none}.xt span{display:none}}
+@media(max-width:600px){.xw{aspect-ratio:2/1;min-height:0}.xr span{display:none}.xt span{display:none}.xt b{font-size:20px}}
 </style>
   <div class="xw">
     <canvas id="xc" aria-hidden="true"></canvas>
     <canvas id="xo" role="img" aria-label="Animated flow field: Santa's sleigh and reindeer flying through the night with swirling wake vortices and snow"></canvas>
-    <div class="xt"><b>Merry Christmas!</b><span>Santa's sleigh in a live wind tunnel. The swirls are its computed wake, and every snowflake is carried by the flow.</span></div>
+    <div class="xt"><b><em class="xr1">Merry Christmas</em> <em class="xg1">&amp; Happy New Year!</em></b><span>Santa's sleigh in a live wind tunnel.</span></div>
     <div class="xr"><span>Re ≈ <b id="xRe">–</b></span><span>Team drag C<sub>d</sub> <b id="xCd">–</b></span><button id="xHide">Hide</button></div>
   </div>
 <script>
